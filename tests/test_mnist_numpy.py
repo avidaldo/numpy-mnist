@@ -161,6 +161,7 @@ def test_e14_noisy_images(ns: dict[str, Any]) -> None:
     assert X_train_noisy.shape == X_train.shape
     assert X_train_noisy.dtype == np.uint8
     assert not np.array_equal(X_train_noisy, X_train)
+    assert 15 < X_train_noisy[X_train == 0].mean() < 25, "Use std=50, and clip before converting to uint8"
     assert get(ns, "add_gaussian_noise")(X_train[:2], std=50).dtype == np.uint8
 
 
@@ -170,6 +171,7 @@ def test_e15_binarize_image(ns: dict[str, Any]) -> None:
     image = ns["X_train"][0]
     binary = binarize_image(image, threshold=128)
     assert binary.shape == (28, 28)
+    assert binary.dtype == np.uint8
     assert np.array_equal(binary, (image > 128).astype(np.uint8))
     assert binarize_image(ns["X_train"][:5], threshold=128).shape == (5, 28, 28)
 
@@ -239,10 +241,13 @@ def test_e22_random_shift_keeps_every_digit_in_the_frame(ns: dict[str, Any]) -> 
 
 def test_e23_augmented_set(ns: dict[str, Any]) -> None:
     """Exercise 23: join the original, noisy, binarised, noisy-binarised and shifted images, with labels."""
-    X_train, y_train = ns["X_train"], ns["y_train"]
     augmented = get(ns, "X_train_augmented")
     labels = get(ns, "y_train_augmented")
     assert augmented.shape == (300_000, 28, 28)
-    assert np.array_equal(augmented[:60_000], X_train)
-    assert set(np.unique(augmented[120_000:180_000])) == {0, 255}, "Scale the binarised images to 0 and 255"
-    assert np.array_equal(labels, np.tile(y_train, 5))
+    assert set(np.unique(augmented[120_000:240_000])) == {0, 255}, "Scale the binarised images to 0 and 255"
+    names = ["X_train", "X_train_noisy", "X_train_binarized", "X_train_noisy_binarized", "X_train_shifted"]
+    for number, name in enumerate(names):
+        block = augmented[number * 60_000 : (number + 1) * 60_000]
+        scale = 255 if name.endswith("binarized") else 1
+        assert np.array_equal(block, get(ns, name) * scale), f"Block {number + 1} should be `{name}`"
+    assert np.array_equal(labels, np.tile(ns["y_train"], 5))

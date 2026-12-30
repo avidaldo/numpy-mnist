@@ -2,7 +2,7 @@
 
 A first project with NumPy, and with the tools of every software project: Git, a fork, a virtual environment, tests and continuous integration.
 
-MNIST is a classic dataset of 70,000 handwritten digits, each a 28×28 grid of numbers. Loaded into Python, a set of images is just a NumPy array, of shape 60,000×28×28 for the training set, so everything you do to images (scaling them, adding noise, shifting and cropping them) is array manipulation. The [exercises](mnist_numpy.ipynb) go from shapes and data types to normalisation without leakage, loops against vectorisation, and data augmentation by hand. Tests check your answers, and a [solution](mnist_numpy_solution.ipynb) compares alternative ways of solving each exercise. A [last notebook](vectorised_shift.ipynb) goes further: the shift of the augmentation without a loop, and where its time goes.
+MNIST is a classic dataset of 70,000 handwritten digits, each a 28×28 grid of numbers. Loaded into Python, a set of images is just a NumPy array, of shape 60,000×28×28 for the training set, so everything you do to images (scaling them, adding noise, shifting and cropping them) is array manipulation. The [exercises](mnist_numpy.ipynb) go from shapes and data types to normalisation without leakage, loops against vectorisation, and data augmentation by hand. Tests check your answers, and a [solution](mnist_numpy_solution.ipynb) solves them all and compares alternative ways of solving some of them. A [last notebook](vectorised_shift.ipynb) goes further: the shift of the augmentation without a loop, and where its time goes.
 
 ## What you need
 
@@ -64,7 +64,7 @@ uv run pytest --sw      # stop at the first failing test; the next run starts fr
 
 ### 4. Turn on continuous integration
 
-The file `.github/workflows/tests.yml` asks GitHub to run the same tests on its own servers every time you push: that is **continuous integration** (CI). GitHub keeps workflows switched off in a new fork until you allow them: open the *Actions* tab of your fork and enable them. From then on, every commit you push shows a green tick when the tests pass, or a red cross with the failing tests in its log.
+The file `.github/workflows/tests.yml` asks GitHub to run the same tests on its own servers every time you push: that is **continuous integration** (CI). GitHub keeps workflows switched off in a new fork until you allow them: open the *Actions* tab of your fork and enable them. From then on, the last commit of each push shows a green tick when the tests pass, or a red cross with the failing tests in its log.
 
 ### 5. Work on a branch, commit and push
 
@@ -87,15 +87,15 @@ git push -u origin exercises     # the first time; then just git push
 
 ### 6. Open a pull request for feedback
 
-A **pull request** proposes the commits of a branch for merging into another branch, and shows them as a diff that others can comment on. Once you have solved some exercises, open one from the `exercises` branch of your fork into the `main` branch of this repository: on your fork's page on GitHub, press *Contribute*, then *Open pull request*. Before you send it, check that the last commit you pushed has its green tick, and read the pull request as a reviewer would: the diff, what you would change. In its description, write what you found difficult and any question you have.
+A **pull request** proposes the commits of a branch for merging into another branch, and shows them as a diff that others can comment on. Once you have solved some exercises, open one from the `exercises` branch of your fork into the `main` branch of this repository: on your fork's page on GitHub, press *Contribute*, then *Open pull request*. Before you send it, check in the log of the last commit you pushed that the tests of the exercises you have solved pass (the tick turns green only when every exercise is solved), and read the pull request as a reviewer would: the diff, what you would change. In its description, write what you found difficult and any question you have.
 
-The tests run in your fork, on every push, not in the pull request: the tick on your last commit is the result the review starts from. The feedback comes as comments on the diff. Keep pushing to `exercises`: the pull request updates itself with every new commit. When the review is done, it is closed without merging, so that `main` keeps the exercises unsolved for everyone.
+The tests run in your fork, on every push, not in the pull request: the run of your last commit is the result the review starts from. The feedback comes as comments on the diff. Keep pushing to `exercises`: the pull request updates itself with every new commit. When the review is done, it is closed without merging, so that `main` keeps the exercises unsolved for everyone.
 
 Pull requests that improve the exercises themselves (a typo, an unclear statement, a missing test) are welcome, and those are merged. Send them from a branch of their own, not from `exercises`.
 
 ### 7. Compare with the solution
 
-Open [`mnist_numpy_solution.ipynb`](mnist_numpy_solution.ipynb) after trying each exercise. It compares several ways of solving most of them, and explains which one is better and why. To see the tests pass on it, on Linux or macOS:
+Open [`mnist_numpy_solution.ipynb`](mnist_numpy_solution.ipynb) after trying each exercise. In some of them it compares several ways, and says what each one does. To see the tests pass on it, on Linux or macOS:
 
 ```bash
 MNIST_NOTEBOOK=mnist_numpy_solution.ipynb uv run pytest
